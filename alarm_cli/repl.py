@@ -27,10 +27,14 @@ class Console:
     """All terminal I/O. One lock keeps the two threads' output whole."""
 
     def __init__(
-        self, read: Callable[[], str] = input, out: TextIO | None = None
+        self,
+        read: Callable[[], str] = input,
+        out: TextIO | None = None,
+        sound: Callable[[], None] | None = None,
     ) -> None:
         self._read = read
         self._out = out if out is not None else sys.stdout
+        self._sound = sound
         self._lock = threading.Lock()
         self._at_prompt = False
 
@@ -51,12 +55,14 @@ class Console:
             self._emit(text + "\n")
 
     def ring(self, alarms: list[Alarm]) -> None:
-        """Print a banner and bell for each alarm, then restore the prompt."""
+        """Banner and bell for each alarm, restore the prompt, play the sound."""
         text = "".join(f"{BELL}{banner(alarm)}\n" for alarm in alarms)
         with self._lock:
             if self._at_prompt:
                 text = f"\n{text}{PROMPT}"
             self._emit(text)
+        if self._sound is not None:
+            self._sound()
 
     def _emit(self, text: str) -> None:
         self._out.write(text)

@@ -92,7 +92,7 @@ scheduled ──(time reached)──▶ ringing ──(dismiss, one-time)──�
 - **FR-8** If the machine sleeps past an alarm's time, the alarm fires as soon as the app checks again. Missed alarms are never dropped silently.
 
 ### 4.4 Ringing
-- **FR-9** A ringing alarm prints a clear banner (`⏰ ALARM #id — "label" (HH:MM)`) and sounds the terminal bell (`\a`).
+- **FR-9** A ringing alarm prints a clear banner (`⏰ ALARM #id — "label" (HH:MM)`) and sounds the terminal bell (`\a`). On macOS it also plays a system sound with `afplay`.
 - **FR-10** The bell and banner repeat every few seconds (default: 5 s) until the alarm is dismissed.
 - **FR-11** The prompt keeps working while alarms ring. The user can still type any command, including `add` and `list`.
 - **FR-12** Several alarms can ring at once. `dismiss` with no ID stops all of them.
@@ -164,7 +164,8 @@ alarm-cli/
 │   ├── manager.py       # AlarmManager: add/delete/dismiss/list/tick (thread-safe)
 │   ├── scheduler.py     # background thread calling manager.tick()
 │   ├── commands.py      # parse + dispatch REPL commands
-│   └── repl.py          # input loop, output lock, prompt
+│   ├── repl.py          # input loop, output lock, prompt
+│   └── sound.py         # alarm sound on macOS (afplay)
 └── tests/
     ├── test_schedule.py
     ├── test_manager.py
@@ -200,7 +201,7 @@ alarm-cli/
 - Editing an existing alarm, or skipping a single occurrence of a recurring one
 - Interval repeats (for example every 2 hours) and monthly or yearly repeats
 - Snooze
-- Real audio playback (for example `afplay` on macOS) and OS notifications
+- Custom alarm sounds, audio playback outside macOS, and OS notifications
 - A rich prompt (`prompt_toolkit`) so banners do not break up typed input
 - Alarms on specific dates, and time zones
 
