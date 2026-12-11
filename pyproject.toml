@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alarm-cli"
+version = "0.1.0"
+description = "Interactive command-line alarm clock"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+alarm-cli = "alarm_cli.__main__:main"
+
+[tool.setuptools]
+packages = ["alarm_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
